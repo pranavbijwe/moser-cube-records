@@ -1,34 +1,39 @@
-# Moser Cube Records: Certified Lower Bounds for $c'_{8,3}, c'_{9,3}, c'_{10,3}, c'_{11,3}$
+# Moser Cube Records: Certified Lower Bounds for $c'_{8,3}, c'_{9,3}, c'_{10,3}, c'_{11,3}, c'_{12,3}, c'_{13,3}$
 
 **Sole human author:** Pranav Bijwe (2026).
 
-This repository packages four explicit subsets of $\{0,1,2\}^n$ containing no
+This repository packages six explicit subsets of $\{0,1,2\}^n$ containing no
 three geometrically collinear points, together with independent exact
 verifiers and a standalone Lean 4.37.0 kernel certificate. The witness sizes
 improve the previously recorded lower bounds for Moser's 1966 geometric cube
 problem (OEIS [A003142](https://oeis.org/A003142), Erdős Problem
-[#185](https://www.erdosproblems.com/185)) for $n = 8, 9, 10, 11$.
+[#185](https://www.erdosproblems.com/185)) across six consecutive dimensions
+$n = 8, 9, 10, 11, 12, 13$.
 
 ## Certificates
 
 | $n$ | Geometric lines $L(n)=\frac{5^n-3^n}{2}$ | Prior recorded bound | Certified witness | Improvement |
 |---:|---:|---:|---:|---:|
-| 8  | 192,032      | 2,902  | **2,908**  | **+6**  |
-| 9  | 966,721      | 8,622  | **8,631**  | **+9**  |
-| 10 | 4,853,288    | 24,798 | **24,820** | **+22** |
-| 11 | 24,325,489   | 71,766 | **71,810** | **+44** |
+| 8  | 192,032      | 2,902   | **2,908**   | **+6**   |
+| 9  | 966,721      | 8,622   | **8,631**   | **+9**   |
+| 10 | 4,853,288    | 24,798  | **24,820**  | **+22**  |
+| 11 | 24,325,489   | 71,766  | **71,810**  | **+44**  |
+| 12 | 121,804,592  | 212,423 | **212,500** | **+77**  |
+| 13 | 609,554,401  | 614,875 | **615,017** | **+142** |
 
-Prior recorded bounds are the Polymath1 (2010) table values, with the
-$+12$ degenerate-triangle improvement at $n=10$ from $\Gamma_{5,0,5}$ in
-`moser-lower.tex` (24,786 $\to$ 24,798). The $n=10$ entry in this repository
-improves both 24,798 by $+22$ and the Figure 6 pure-$A_B$ value 24,786 by
-$+34$.
+Prior recorded bounds are the Polymath1 (2010) table values (`arXiv:1002.0374v2`,
+`moser-lower.tex`), including the $+12$ degenerate-triangle improvement at $n=10$
+from $\Gamma_{5,0,5}$ (24,786 $\to$ 24,798). The $n=10$ entry improves both
+24,798 by $+22$ and the Figure 6 pure-$A_B$ value 24,786 by $+34$. No non-$A_B$
+improvements were published for $n \in \{8, 9, 11, 12, 13\}$.
 
-Each witness is saturated (no single point of $\{0,1,2\}^n \setminus S$ can be
-added without creating a 3-point geometric line). This is a maximality check,
-**not** an optimality or upper-bound proof. The results proved here are the
-lower bounds
-$$c'_{8,3} \ge 2908,\quad c'_{9,3} \ge 8631,\quad c'_{10,3} \ge 24820,\quad c'_{11,3} \ge 71810.$$
+The $n=8,9,10,11$ witnesses are saturated (no single point of
+$\{0,1,2\}^n \setminus S$ can be added without creating a 3-point geometric
+line); $n=12$ and $n=13$ are valid geometric-line-free subsets with additional
+unblocked $b=1$ cells remaining outside $S$. No optimality or upper-bound claim
+is made here. The results formally proved in this repository are the six lower
+bounds
+$$c'_{8,3} \ge 2908,\quad c'_{9,3} \ge 8631,\quad c'_{10,3} \ge 24820,\quad c'_{11,3} \ge 71810,\quad c'_{12,3} \ge 212500,\quad c'_{13,3} \ge 615017.$$
 
 For context only, the trivial slicing bound $c'_{n,3} \le 3c'_{n-1,3}$ with
 the published $c'_{7,3}\le 1041$ yields the loose upper bounds 3,123; 9,369;
@@ -52,24 +57,28 @@ sequences.
 
 ## Repository layout
 
-- `witnesses/moser_cube_n{8,9,10,11}_best.txt.xz` — xz-compressed exact
+- `witnesses/moser_cube_n{8,9,10,11,12,13}_best.txt.xz` — xz-compressed exact
   integer witness lists (base-3 index $m=\sum_k x_k 3^k$, one per line).
 - `witnesses/CELLS_BINS.json` — lossless $\Gamma_{a,b,c}$ weight-cell plus
   binary-bitmask decomposition of each witness.
 - `witnesses/MANIFEST.json` — cardinalities and SHA-256 checksums.
-- `verify/verify_lines.py` — stdlib-only Python exact verifier: parses each
-  witness, enumerates all $L(n)$ geometric lines exactly once, checks zero
-  violations, checks saturation, runs a negative control, and reconstructs
-  each witness exactly from `CELLS_BINS.json`.
-- `verify/verify_fast.cpp` — C++20 `-O3` verifier: exhaustive pairwise
-  midpoint/extension check over all unordered pairs, independent all-lines
-  scan, saturation check, and two negative controls per dimension.
+- `verify/verify_lines.py` — stdlib-only Python exact verifier for $n=8..11$:
+  parses each witness, enumerates all $L(n)$ geometric lines exactly once,
+  checks zero violations, checks saturation, runs a negative control, and
+  reconstructs each witness from `CELLS_BINS.json`.
+- `verify/verify_fast.cpp` — C++20 `-O3` verifier for $n=8..11$: exhaustive
+  pairwise midpoint/extension check over all unordered pairs, independent
+  all-lines scan, saturation check, and two negative controls per dimension.
+- `verify/verify_n12_n13.cpp` — C++20 `-O3` dual-engine verifier for
+  $n=12$ (121,804,592 lines) and $n=13$ (609,554,401 lines): exhaustive
+  all-lines scan + independent parity-bucketed pairwise midpoint/extension
+  cross-check + dual negative controls.
 - `verify/replay.sh` — portable end-to-end replay (compiles C++ into a
   temporary directory; runs Lean 4.37.0 if present).
 - `lean/MoserCubeFormalCert.lean` — standalone zero-dependency Lean 4.37.0
-  kernel proof of the four membership/cardinality and no-collinear-triple
-  theorems. No Mathlib, no `sorry`, no `native_decide`; `#print axioms`
-  reports only `[propext, Classical.choice, Quot.sound]`.
+  kernel proof of all twelve theorems (`moser_n{8..13}_{no_collinear_triple,card}`).
+  No Mathlib, no `sorry`, no `native_decide`; `#print axioms` reports only
+  `[propext, Classical.choice, Quot.sound]`.
 - `STATEMENT_CHECK.md`, `VERIFICATION.md`, `COMMITMENTS.jsonl`,
   `SHA256SUMS` — problem statement, verification record, and hash commitments.
 

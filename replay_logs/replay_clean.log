@@ -7,7 +7,7 @@ VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 8
 Witness: witnesses/moser_cube_n8_best.txt.xz
 Decompressed SHA-256: cbad166ca92840d22e73c3031a07647d9e39f82eb40f81390391256cc5d43832
 Points parsed: 2,908 distinct, strictly increasing, range [4, 6556] subset [0, 6561)
-All-lines scan: 192,032 geometric lines in 0.04s (= (5^8 - 3^8)/2)
+All-lines scan: 192,032 geometric lines in 0.03s (= (5^8 - 3^8)/2)
 Histogram: 0-pt=63,606 1-pt=73,744 2-pt=54,682 3-pt=0
 Collinear 3-point violations: 0
 Saturation check: 3,653 points outside S, addable = 0
@@ -17,7 +17,7 @@ VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 9
 Witness: witnesses/moser_cube_n9_best.txt.xz
 Decompressed SHA-256: d9f9428948eff498c536cede99938a859cce9f1acefa3259835e9b4ddca1e27c
 Points parsed: 8,631 distinct, strictly increasing, range [1, 19681] subset [0, 19683)
-All-lines scan: 966,721 geometric lines in 0.17s (= (5^9 - 3^9)/2)
+All-lines scan: 966,721 geometric lines in 0.15s (= (5^9 - 3^9)/2)
 Histogram: 0-pt=341,446 1-pt=370,989 2-pt=254,286 3-pt=0
 Collinear 3-point violations: 0
 Saturation check: 11,052 points outside S, addable = 0
@@ -27,7 +27,7 @@ VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 10
 Witness: witnesses/moser_cube_n10_best.txt.xz
 Decompressed SHA-256: 51dd580a992b633b5588715ba68baa99babe5f2f48b3f1a1bcef1ef53637425e
 Points parsed: 24,820 distinct, strictly increasing, range [4, 59048] subset [0, 59049)
-All-lines scan: 4,853,288 geometric lines in 1.03s (= (5^10 - 3^10)/2)
+All-lines scan: 4,853,288 geometric lines in 0.76s (= (5^10 - 3^10)/2)
 Histogram: 0-pt=1,776,229 1-pt=1,878,678 2-pt=1,198,381 3-pt=0
 Collinear 3-point violations: 0
 Saturation check: 34,229 points outside S, addable = 0
@@ -37,7 +37,7 @@ VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 11
 Witness: witnesses/moser_cube_n11_best.txt.xz
 Decompressed SHA-256: 35c61b788b670d038f9fb50b479d76bb102807eac62207f6fd768f7c3f98da29
 Points parsed: 71,810 distinct, strictly increasing, range [0, 177146] subset [0, 177147)
-All-lines scan: 24,325,489 geometric lines in 4.26s (= (5^11 - 3^11)/2)
+All-lines scan: 24,325,489 geometric lines in 3.76s (= (5^11 - 3^11)/2)
 Histogram: 0-pt=10,613,229 1-pt=9,255,576 2-pt=4,456,684 3-pt=0
 Collinear 3-point violations: 0
 Saturation check: 105,337 points outside S, addable = 0
@@ -56,27 +56,29 @@ decompressed n=8 sha256=cbad166ca92840d22e73c3031a07647d9e39f82eb40f81390391256c
 decompressed n=9 sha256=d9f9428948eff498c536cede99938a859cce9f1acefa3259835e9b4ddca1e27c
 decompressed n=10 sha256=51dd580a992b633b5588715ba68baa99babe5f2f48b3f1a1bcef1ef53637425e
 decompressed n=11 sha256=35c61b788b670d038f9fb50b479d76bb102807eac62207f6fd768f7c3f98da29
+decompressed n=12 sha256=44584a7d1190a63f13fb52b2d4d085c757b8b0f3a650266dbb4fe41d4ea0e7ff
+decompressed n=13 sha256=2815c7f7eadfb0996324efdae98451f9b43b5cc4caae558c40e88a668496f563
 
-[3/4] Compiling and running C++20 verifier (pairwise + all-lines + maximality)
+[3/4] Compiling and running C++20 verifiers (n=8..11 pairwise+all-lines+maximality; n=12,13 dual-engine all-lines+bucketed-pairs)
 ==============================================================================
 VERIFIER B (C++20 exact pairwise + all-lines) -- n = 8
-Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w8.txt
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WsOqX46or7/w8.txt
 Points verified: 2908 (strict, distinct, in [0, 3^8))
-Pairs checked: 4226778 in 0.00138471s
+Pairs checked: 4226778 in 0.00267746s
   midpoint checks: 29718
   extension checks: 24964
   midpoint violations: 0
   extension violations: 0
 All-lines cross-check: 192032 / 192032 lines, full violations: 0, addable points: 0
 Saturation: MAXIMAL (0 addable points outside S)
-Negative control 1 (insert midpoint 121 of (93, 149)): mid_viol=40, ext_viol=80, full_lines=40
-Negative control 2 (insert endpoint 95 completing (93, 94)): mid_viol=8, ext_viol=16, full_lines=8
+Negative control 1 (insert midpoint 121 of (4, 238)): mid_viol=40, ext_viol=80, full_lines=40
+Negative control 2 (insert endpoint 0 completing (8, 4)): mid_viol=12, ext_viol=24, full_lines=12
 VERIFIER B PASS n=8 (2908 points, 0 violations, maximal, NC1+NC2 caught)
 ==============================================================================
 VERIFIER B (C++20 exact pairwise + all-lines) -- n = 9
-Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w9.txt
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WsOqX46or7/w9.txt
 Points verified: 8631 (strict, distinct, in [0, 3^9))
-Pairs checked: 37242765 in 0.0113372s
+Pairs checked: 37242765 in 0.0139391s
   midpoint checks: 167229
   extension checks: 87057
   midpoint violations: 0
@@ -88,23 +90,23 @@ Negative control 2 (insert endpoint 79 completing (1, 40)): mid_viol=34, ext_vio
 VERIFIER B PASS n=9 (8631 points, 0 violations, maximal, NC1+NC2 caught)
 ==============================================================================
 VERIFIER B (C++20 exact pairwise + all-lines) -- n = 10
-Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w10.txt
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WsOqX46or7/w10.txt
 Points verified: 24820 (strict, distinct, in [0, 3^10))
-Pairs checked: 308003790 in 0.0881856s
+Pairs checked: 308003790 in 0.0805719s
   midpoint checks: 926730
   extension checks: 271651
   midpoint violations: 0
   extension violations: 0
 All-lines cross-check: 4853288 / 4853288 lines, full violations: 0, addable points: 0
 Saturation: MAXIMAL (0 addable points outside S)
-Negative control 1 (insert midpoint 103 of (101, 105)): mid_viol=10, ext_viol=20, full_lines=10
-Negative control 2 (insert endpoint 135 completing (101, 118)): mid_viol=28, ext_viol=56, full_lines=28
+Negative control 1 (insert midpoint 121 of (4, 238)): mid_viol=41, ext_viol=82, full_lines=41
+Negative control 2 (insert endpoint 22 completing (4, 13)): mid_viol=22, ext_viol=44, full_lines=22
 VERIFIER B PASS n=10 (24820 points, 0 violations, maximal, NC1+NC2 caught)
 ==============================================================================
 VERIFIER B (C++20 exact pairwise + all-lines) -- n = 11
-Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w11.txt
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WsOqX46or7/w11.txt
 Points verified: 71810 (strict, distinct, in [0, 3^11))
-Pairs checked: 2578302145 in 1.05192s
+Pairs checked: 2578302145 in 0.652504s
   midpoint checks: 3064678
   extension checks: 1392006
   midpoint violations: 0
@@ -114,6 +116,32 @@ Saturation: MAXIMAL (0 addable points outside S)
 Negative control 1 (insert midpoint 1092 of (0, 2184)): mid_viol=66, ext_viol=132, full_lines=66
 Negative control 2 (insert endpoint 26 completing (0, 13)): mid_viol=9, ext_viol=18, full_lines=9
 VERIFIER B PASS n=11 (71810 points, 0 violations, maximal, NC1+NC2 caught)
+==============================================================================
+DUAL-ENGINE AUDIT (n = 12, expected = 212500)
+File: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WsOqX46or7/w12.txt
+[Engine A] All 121804592 lines checked in 0.0711256s
+  0-pt=57501898, 1-pt=43181252, 2-pt=21121442, 3-pt=0
+  Addable points outside S: 5544
+  [Engine A NC] Insert 3 -> caught 11 violations
+[Engine B] Exhaustive bucketed pairs checked in 0.486246s
+  mid_checks=17074344, ext_checks=4047098, sum=21121442 (EXACT MATCH to Engine A 2-pt!)
+  mid_viols=0, ext_viols=0
+  [Engine B NC1] Insert midpoint 13 -> mid_viol=42, ext_viol=84
+  [Engine B NC2] Insert endpoint 529980 -> mid_viol=27, ext_viol=54
+==============================================================================
+DUAL-ENGINE AUDIT (n = 13, expected = 615017)
+File: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WsOqX46or7/w13.txt
+[Engine A] All 609554401 lines checked in 0.291496s
+  0-pt=287781413, 1-pt=214183029, 2-pt=107589959, 3-pt=0
+  Addable points outside S: 22464
+  [Engine A NC] Insert 3 -> caught 12 violations
+[Engine B] Exhaustive bucketed pairs checked in 2.62318s
+  mid_checks=94914053, ext_checks=12675906, sum=107589959 (EXACT MATCH to Engine A 2-pt!)
+  mid_viols=0, ext_viols=0
+  [Engine B NC1] Insert midpoint 3037 -> mid_viol=57, ext_viol=114
+  [Engine B NC2] Insert endpoint 53 -> mid_viol=3, ext_viol=6
+==============================================================================
+DUAL-ENGINE AUDIT (n=12: 212500, n=13: 615017): BOTH PASSED WITH 0 VIOLATIONS!
 
 [4/4] Lean 4.37.0 kernel certificate (optional if toolchain absent)
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
@@ -125,7 +153,11 @@ Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8
 'MoserCubeAudit.moser_n10_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoserCubeAudit.moser_n11_no_collinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MoserCubeAudit.moser_n11_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-LEAN 4.37.0 KERNEL PASS: 8/8 theorems depend only on [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n12_no_collinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n12_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n13_no_collinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n13_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN 4.37.0 KERNEL PASS: 12/12 theorems depend only on [propext, Classical.choice, Quot.sound]
 
 ==================================================================
 REPLAY PASS: all verifiers and optional Lean kernel check passed.

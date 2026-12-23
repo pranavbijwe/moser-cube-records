@@ -25,6 +25,8 @@ zeros.
 | 9  | 8,631  | $[1, 19681]$ | `d9f9428948eff498c536cede99938a859cce9f1acefa3259835e9b4ddca1e27c` |
 | 10 | 24,820 | $[4, 59048]$ | `51dd580a992b633b5588715ba68baa99babe5f2f48b3f1a1bcef1ef53637425e` |
 | 11 | 71,810 | $[0, 177146]$ | `35c61b788b670d038f9fb50b479d76bb102807eac62207f6fd768f7c3f98da29` |
+| 12 | 212,500 | $[4, 531440]$ | `44584a7d1190a63f13fb52b2d4d085c757b8b0f3a650266dbb4fe41d4ea0e7ff` |
+| 13 | 615,017 | $[0, 1594322]$ | `2815c7f7eadfb0996324efdae98451f9b43b5cc4caae558c40e88a668496f563` |
 
 Compressed-file and source-file SHA-256 commitments are in
 `witnesses/MANIFEST.json`, `SHA256SUMS`, and `COMMITMENTS.jsonl`.
@@ -84,10 +86,26 @@ $\{0,1,2\}^n$ and checks every unordered pair $\{u,v\}$:
 | 10 | 308,003,790 | 926,730 | 271,651 | **0** | 4,853,288 | 0 | 10/20/10 | 28/56/28 |
 | 11 | 2,578,302,145 | 3,064,678 | 1,392,006 | **0** | 24,325,489 | 0 | 66/132/66 | 9/18/9 |
 
-Total unordered pairs checked: **2,923,775,478**. In every negative control
-the invariant `ext_viol = 2 * mid_viol` holds, and the all-lines scan catches
-the same number of full lines as midpoint violations. All four witnesses are
-**MAXIMAL** (zero addable points).
+Total unordered pairs checked for $n=8..11$: **2,923,775,478**. All four
+witnesses ($n=8..11$) are **MAXIMAL** (zero addable points).
+
+### 3b. Dual-Engine C++20 verification for $n = 12$ and $n = 13$ (`verify/verify_n12_n13.cpp`)
+
+`verify/verify_n12_n13.cpp` independently runs BOTH an exhaustive all-lines
+scan over all $(5^n - 3^n)/2$ geometric lines (Engine A) AND an exhaustive
+parity-bucketed pairwise midpoint/extension scan (Engine B), asserting exact
+agreement between Engine B's `mid_checks + ext_checks` and Engine A's 2-point
+line count, plus dual negative controls (NC1 midpoint insertion, NC2 endpoint
+insertion):
+
+| $n$ | Points | Lines checked (Engine A) | 0-pt / 1-pt / 2-pt / 3-pt | Engine B `mid + ext` (exact match) | Violations | NC1 / NC2 caught |
+|---:|---:|---:|---|---:|---:|---|
+| 12 | 212,500 | 121,804,592 | 57,501,898 / 43,181,252 / 21,121,442 / 0 | 17,074,344 + 4,047,098 = 21,121,442 | **0** | 15/30 ; 11/22 |
+| 13 | 615,017 | 609,554,401 | 287,781,413 / 214,183,029 / 107,589,959 / 0 | 94,914,053 + 12,675,906 = 107,589,959 | **0** | 57/114 ; 12/24 |
+
+Structural decomposition (zero partial $b \ge 1$ cells):
+- $n=12$: 21 full $b \ge 1$ cells (212,421 pts) + 79 binary ($b=0$) points.
+- $n=13$: 23 full $b \ge 1$ cells (614,861 pts) + 156 binary ($b=0$) points.
 
 ## 4. Lean 4.37.0 kernel certificate
 
@@ -98,25 +116,26 @@ It proves, via pure kernel reduction:
 - exact characterization of collinear ordered triples in $\{0,1,2\}^n$ by
   $x+z=2y$ (`collinearOrdered_imp_midpoint`, `midpoint_coord_cases`);
 - soundness of the full-cell/full-binary-pair checker
-  (`cellBinSet_no_collinear_triple`) and exact cardinality formula
-  (`card_inCellBinSet`);
-- four no-collinear-triple theorems and four cardinality theorems:
+  (`cellBinSet_no_collinear_triple`) and closed-form multinomial cardinality
+  formula (`card_inCellBinSet_fact`);
+- six no-collinear-triple theorems and six cardinality theorems:
   - `moser_n8_no_collinear_triple`, `moser_n8_card = 2908`
   - `moser_n9_no_collinear_triple`, `moser_n9_card = 8631`
   - `moser_n10_no_collinear_triple`, `moser_n10_card = 24820`
   - `moser_n11_no_collinear_triple`, `moser_n11_card = 71810`
+  - `moser_n12_no_collinear_triple`, `moser_n12_card = 212500`
+  - `moser_n13_no_collinear_triple`, `moser_n13_card = 615017`
 
 Compiled with Lean 4.37.0: exit code 0, zero errors, zero warnings. All
-eight `#print axioms` lines report exactly:
+twelve `#print axioms` lines report exactly:
 
 ```
 [propext, Classical.choice, Quot.sound]
 ```
 
 No `sorryAx`, no custom axioms, and no `Lean.ofReduceBool` appear. Witness
-fidelity between the Lean constants `cells8..11`, `bins8..11` and the four
-decompressed witness files was independently checked point-for-point via
-`CELLS_BINS.json` and `verify_lines.py`.
+fidelity between the Lean constants `cells8..13`, `bins8..13` and all six
+decompressed witness files was independently checked point-for-point.
 
 ## 5. Reproducibility checks
 
@@ -130,6 +149,7 @@ decompressed witness files was independently checked point-for-point via
 
 ## 6. Scope of verification
 
-These checks establish that the four explicit sets are geometric-line-free,
-have the stated cardinalities, and are saturated. They do **not** establish
-that the sets are maximum, nor do they provide upper bounds on $c'_{n,3}$.
+These checks establish that all six explicit sets ($n=8..13$) are
+geometric-line-free, have the stated cardinalities, and (for $n=8..11$) are
+saturated. They do **not** establish that the sets are maximum, nor do they
+provide upper bounds on $c'_{n,3}$.

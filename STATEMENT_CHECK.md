@@ -41,8 +41,9 @@ $(0,0),(1,1),(2,2),(0,2),(2,0)$: there are $5^n$ such ordered pairs. Excluding
 the $3^n$ diagonal pairs $x=z$ and dividing by $2$ for $(x,z)\leftrightarrow(z,x)$
 gives
 $$L(n)=\frac{5^n-3^n}{2}.$$
-Thus $L(8)=192{,}032$, $L(9)=966{,}721$, $L(10)=4{,}853{,}288$, and
-$L(11)=24{,}325{,}489$. No geometric line in $\mathbb{R}^n$ meets
+Thus $L(8)=192{,}032$, $L(9)=966{,}721$, $L(10)=4{,}853{,}288$,
+$L(11)=24{,}325{,}489$, $L(12)=121{,}804{,}592$, and
+$L(13)=609{,}554{,}401$. No geometric line in $\mathbb{R}^n$ meets
 $\{0,1,2\}^n$ in four or more points, because along any active coordinate
 the three points already span the full diameter $[0,2]$ at parameters
 $0,1,2$.
@@ -68,14 +69,17 @@ the uncompressed witness.
 
 - **Baseline (Polymath1 2010, arXiv:1002.0374v2):** Figure 6 (`nlow-moser`)
   records pure-$A_B$ lower bounds $1{,}017$ ($n=7$), $2{,}902$ ($n=8$),
-  $8{,}622$ ($n=9$), $24{,}786$ ($n=10$), and $71{,}766$ ($n=11$).
-  `moser-lower.tex` adds 12 points from $\Gamma_{5,0,5}$ at $n=10$, giving
-  $24{,}798$. Markström's Umeå table records the same values. No later
-  improvement to $c'_{n,3}$ for $n\ge 7$ was found in the live source audit.
+  $8{,}622$ ($n=9$), $24{,}786$ ($n=10$), $71{,}766$ ($n=11$), $212{,}423$
+  ($n=12$), and $614{,}875$ ($n=13$). `moser-lower.tex` adds 12 points from
+  $\Gamma_{5,0,5}$ at $n=10$, giving $24{,}798$; no non-$A_B$ bumps were
+  published for $n\in\{8,9,11,12,13\}$. Markström's Umeå table records the
+  same values. No later improvement to $c'_{n,3}$ for $n\ge 7$ was found in
+  the live source audit.
 
 - **This repository:** $c'_{8,3}\ge 2908$ ($+6$), $c'_{9,3}\ge 8631$ ($+9$),
-  $c'_{10,3}\ge 24820$ ($+22$ over 24,798; $+34$ over 24,786), and
-  $c'_{11,3}\ge 71810$ ($+44$).
+  $c'_{10,3}\ge 24820$ ($+22$ over 24,798; $+34$ over 24,786),
+  $c'_{11,3}\ge 71810$ ($+44$), $c'_{12,3}\ge 212500$ ($+77$), and
+  $c'_{13,3}\ge 615017$ ($+142$).
 
 - **Different problems (not claimed here):** Combinatorial-line DHJ numbers
   $c_{n,3}$ (OEIS A156989, $4^n-3^n$ lines) and affine cap-set numbers
@@ -86,9 +90,9 @@ the uncompressed witness.
 
 ## Scope and non-claims
 
-Proved by this release: exact cardinalities of the four explicit sets,
-absence of any geometric collinear triple in each set, saturation (no
-single point addable), and the resulting lower bounds above.
+Proved by this release: exact cardinalities of the six explicit sets
+($n=8,9,10,11,12,13$), absence of any geometric collinear triple in each
+set, saturation for $n=8,9,10,11$, and the resulting lower bounds above.
 
 Not proved or claimed: exact values of $c'_{n,3}$, upper bounds, optimality
 of the witnesses, or priority beyond the cited live literature audit of

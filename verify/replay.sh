@@ -22,7 +22,7 @@ python3 "$HERE/verify_lines.py"
 
 echo
 echo "[2/4] Decompressing witnesses into temporary directory"
-for n in 8 9 10 11; do
+for n in 8 9 10 11 12 13; do
     xz -dc "$REPO/witnesses/moser_cube_n${n}_best.txt.xz" > "$TMP/w${n}.txt"
     if command -v sha256sum >/dev/null 2>&1; then
         h="$(sha256sum "$TMP/w${n}.txt" | awk '{print $1}')"
@@ -33,7 +33,7 @@ for n in 8 9 10 11; do
 done
 
 echo
-echo "[3/4] Compiling and running C++20 verifier (pairwise + all-lines + maximality)"
+echo "[3/4] Compiling and running C++20 verifiers (n=8..11 pairwise+all-lines+maximality; n=12,13 dual-engine all-lines+bucketed-pairs)"
 CXX_BIN="${CXX:-}"
 if [ -z "$CXX_BIN" ]; then
     for cand in c++ g++ clang++; do
@@ -51,6 +51,9 @@ for spec in "8 2908" "9 8631" "10 24820" "11 71810"; do
     set -- $spec
     "$TMP/verify_fast" "$1" "$2" "$TMP/w$1.txt"
 done
+"$CXX_BIN" -std=c++20 -O3 -pthread -Wall -Wextra \
+    "$HERE/verify_n12_n13.cpp" -o "$TMP/verify_n12_n13"
+"$TMP/verify_n12_n13" "$TMP/w12.txt" "$TMP/w13.txt"
 
 echo
 echo "[4/4] Lean 4.37.0 kernel certificate (optional if toolchain absent)"
@@ -69,11 +72,11 @@ if [ -x "$LEAN_BIN" ]; then
         exit 1
     fi
     n_ax="$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$TMP/lean_out.log" || true)"
-    if [ "$n_ax" -ne 8 ]; then
-        echo "ERROR: expected 8 standard-axiom theorem lines, got $n_ax" >&2
+    if [ "$n_ax" -ne 12 ]; then
+        echo "ERROR: expected 12 standard-axiom theorem lines, got $n_ax" >&2
         exit 1
     fi
-    echo "LEAN 4.37.0 KERNEL PASS: 8/8 theorems depend only on [propext, Classical.choice, Quot.sound]"
+    echo "LEAN 4.37.0 KERNEL PASS: 12/12 theorems depend only on [propext, Classical.choice, Quot.sound]"
 else
     echo "Lean 4.37.0 not found at \$HOME/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean; skipping kernel replay."
 fi

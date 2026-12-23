@@ -1,52 +1,21 @@
-# Release Report — Moser Cube Records (Github + Palomar Package)
+# Release Report — Moser Cube Records v2 (`n = 8..13`)
 
-**Status:** Verified release ready to push.
-**Sole human author:** Pranav Bijwe (2026). **License:** MIT.
+**Sole human author:** Pranav Bijwe (2026)
 
-## Certified claims
+This v2 release extends `pranavbijwe/moser-cube-records` from four to six
+consecutive certified lower bounds for Moser's 1966 geometric cube problem
+(OEIS A003142, Erdős Problem #185, $c'_{n,3}$):
 
-For Moser's 1966 geometric cube problem (OEIS A003142, Erdős #185), the
-repository ships exact, saturated, geometric-line-free subsets of
-$\{0,1,2\}^n$:
+- `n = 8`: **2,908** (+6 over Polymath1 2010 `2,902`; maximal)
+- `n = 9`: **8,631** (+9 over Polymath1 2010 `8,622`; maximal)
+- `n = 10`: **24,820** (+22 over Polymath1 2010 `24,798` / +34 over $A_B$ `24,786`; maximal)
+- `n = 11`: **71,810** (+44 over Polymath1 2010 `71,766`; maximal)
+- `n = 12`: **212,500** (+77 over Polymath1 2010 `212,423`; 0 / 121,804,592 lines)
+- `n = 13`: **615,017** (+142 over Polymath1 2010 `614,875`; 0 / 609,554,401 lines)
 
-| $n$ | Witness size | Polymath1 2010 | Improvement | Lines checked |
-|---:|---:|---:|---:|---:|
-| 8  | 2,908  | 2,902  | +6  | 192,032 |
-| 9  | 8,631  | 8,622  | +9  | 966,721 |
-| 10 | 24,820 | 24,798 | +22 | 4,853,288 |
-| 11 | 71,810 | 71,766 | +44 | 24,325,489 |
-
-(At $n=10$, Polymath1 Figure 6 pure-$A_B$ is 24,786, improved in
-`moser-lower.tex` by $+12$ to 24,798; our witness beats both.)
-
-## Verification completed
-
-- `verify/verify_lines.py`: stdlib-only Python, exhaustive all-lines scan of
-  all 30,337,530 lines across $n=8,9,10,11$: 0 violations, 0 addable points,
-  4/4 negative controls caught; exact point-for-point reconstruction from
-  `witnesses/CELLS_BINS.json`.
-- `verify/verify_fast.cpp`: C++20 `-O3 -pthread -Wall -Wextra -Werror`,
-  compiled cleanly; 2,923,775,478 unordered pairs checked across four
-  dimensions: 0 midpoint/extension violations; independent all-lines scan:
-  0 full lines; saturation: 0 addable points; 2 negative controls per
-  dimension all caught.
-- `lean/MoserCubeFormalCert.lean`: standalone zero-Mathlib Lean 4.37.0,
-  exit 0, 0 errors/warnings, 0 `sorry`, 0 `native_decide`; 8/8 theorems
-  depend only on `[propext, Classical.choice, Quot.sound]`.
-- `bash verify/replay.sh`: exit 0, `REPLAY PASS`; transcript at
-  `replay_logs/replay_clean.log`.
-- Hygiene: zero absolute user-home paths in `repo/`, no precompiled binaries,
-  no pickles/bytecode caches; witnesses xz-compressed (~68 KB total).
-
-## Scope
-
-Proves lower bounds and maximality (single-point saturation) only. Does not
-claim exact values, optimality, or upper bounds. Distinguishes geometric
-Moser sets $c'_{n,3}$ (A003142) from combinatorial DHJ $c_{n,3}$ (A156989)
-and affine caps $c''_{n,3}$ (A090245).
-
-## AI disclosure
-
-Gemini 4 Neon: orchestration, priority/novelty audit, independent blind
-verification, Lean 4 formalization. DeepSeek: combinatorial search and
-CP-SAT / simulated-annealing optimization.
+Clean end-to-end replay (`bash verify/replay.sh`, logged in
+`replay_logs/replay_clean.log`) exits `0`:
+- Python stdlib all-lines verifier (`n = 8..11`): 30,337,530 lines checked, 0 violations.
+- C++20 `-O3` pairwise + all-lines verifier (`n = 8..11`): 2,923,775,478 pairs, 0 violations, NC1+NC2 caught.
+- C++20 `-O3` dual-engine all-lines + parity-bucketed pairs verifier (`n = 12, 13`): 731,358,993 lines checked, 0 violations, exact Engine A/B 2-pt match, NC1+NC2 caught.
+- Standalone zero-Mathlib pinned **Lean 4.37.0** kernel certificate (`lean/MoserCubeFormalCert.lean`): **12/12 theorems** (`moser_n{8..13}_{no_collinear_triple,card}`), 0 `sorry`, 0 `native_decide`, strictly `[propext, Classical.choice, Quot.sound]`.

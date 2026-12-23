@@ -69,6 +69,40 @@
    "uncompressed_sha256": "35c61b788b670d038f9fb50b479d76bb102807eac62207f6fd768f7c3f98da29",
    "cells_b_ge_1_full": 17,
    "binary_masks": 68
+  },
+  "12": {
+   "n": 12,
+   "cardinality": 212500,
+   "lines_total": 121804592,
+   "range": [
+    4,
+    531440
+   ],
+   "cube_size": 531441,
+   "compressed_file": "moser_cube_n12_best.txt.xz",
+   "compressed_bytes": 143932,
+   "compressed_sha256": "8e098c100c6bad37f4500e3bbaf4fe4c03680bc71130d764bc1b3c4aba782131",
+   "uncompressed_bytes": 1442924,
+   "uncompressed_sha256": "44584a7d1190a63f13fb52b2d4d085c757b8b0f3a650266dbb4fe41d4ea0e7ff",
+   "cells_b_ge_1_full": 21,
+   "binary_masks": 79
+  },
+  "13": {
+   "n": 13,
+   "cardinality": 615017,
+   "lines_total": 609554401,
+   "range": [
+    0,
+    1594322
+   ],
+   "cube_size": 1594323,
+   "compressed_file": "moser_cube_n13_best.txt.xz",
+   "compressed_bytes": 363368,
+   "compressed_sha256": "27b130fc196d559796da4ec86a820cf567b4e2904023bb854222a243cc0c7516",
+   "uncompressed_bytes": 4499423,
+   "uncompressed_sha256": "2815c7f7eadfb0996324efdae98451f9b43b5cc4caae558c40e88a668496f563",
+   "cells_b_ge_1_full": 23,
+   "binary_masks": 156
   }
  }
 }
