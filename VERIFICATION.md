@@ -107,6 +107,21 @@ Structural decomposition (zero partial $b \ge 1$ cells):
 - $n=12$: 21 full $b \ge 1$ cells (212,421 pts) + 79 binary ($b=0$) points.
 - $n=13$: 23 full $b \ge 1$ cells (614,861 pts) + 156 binary ($b=0$) points.
 
+### 3c. Algebraic + Exhaustive Raw-Point All-Lines verification for $n = 14, 15, 16$
+
+- `verify/verify_n14_15_16_alg.py` independently checks all cell-line triples
+  and all $\binom{|B|}{2}$ binary pairs with dual negative controls (NC1 cell
+  addition, NC2 mask addition).
+- `verify/verify_n14_15_16_lines.cpp` explicitly materializes all $3^n$ cube
+  points and checks all **94,573,402,889** geometric lines across $n=14,15,16$
+  in ~31.5s, plus raw-point negative controls:
+
+| $n$ | Points | Full $b \ge 1$ cells + binary masks | Exhaustive raw lines checked | Violations | Raw-point NC caught |
+|---:|---:|---|---:|---:|---|
+| 14 | 1,794,388  | 25 cells (1,794,184) + 204 masks  | 3,049,366,328  | **0** | insert 2 -> (0,1,2) |
+| 15 | 5,322,050  | 27 cells (5,321,766) + 284 masks  | 15,251,614,609 | **0** | insert 4 -> (3,4,5) |
+| 16 | 15,455,606 | 29 cells (15,455,224) + 382 masks | 76,272,421,952 | **0** | insert 2 -> (0,1,2) |
+
 ## 4. Lean 4.37.0 kernel certificate
 
 `lean/MoserCubeFormalCert.lean` is a standalone Lean 4 file with no external
@@ -116,26 +131,30 @@ It proves, via pure kernel reduction:
 - exact characterization of collinear ordered triples in $\{0,1,2\}^n$ by
   $x+z=2y$ (`collinearOrdered_imp_midpoint`, `midpoint_coord_cases`);
 - soundness of the full-cell/full-binary-pair checker
-  (`cellBinSet_no_collinear_triple`) and closed-form multinomial cardinality
-  formula (`card_inCellBinSet_fact`);
-- six no-collinear-triple theorems and six cardinality theorems:
+  (`cellBinSet_no_collinear_triple`), base-32 polynomial inner-product theorem
+  (`pack_mul_eq_popcount`), and closed-form multinomial cardinality formula
+  (`card_inCellBinSet_fact`);
+- nine no-collinear-triple theorems and nine cardinality theorems (`18/18`):
   - `moser_n8_no_collinear_triple`, `moser_n8_card = 2908`
   - `moser_n9_no_collinear_triple`, `moser_n9_card = 8631`
   - `moser_n10_no_collinear_triple`, `moser_n10_card = 24820`
   - `moser_n11_no_collinear_triple`, `moser_n11_card = 71810`
   - `moser_n12_no_collinear_triple`, `moser_n12_card = 212500`
   - `moser_n13_no_collinear_triple`, `moser_n13_card = 615017`
+  - `moser_n14_no_collinear_triple`, `moser_n14_card = 1794388`
+  - `moser_n15_no_collinear_triple`, `moser_n15_card = 5322050`
+  - `moser_n16_no_collinear_triple`, `moser_n16_card = 15455606`
 
-Compiled with Lean 4.37.0: exit code 0, zero errors, zero warnings. All
-twelve `#print axioms` lines report exactly:
+Compiled with Lean 4.37.0 in ~22.3s: exit code 0, zero errors, zero warnings.
+All eighteen `#print axioms` lines report exactly:
 
 ```
 [propext, Classical.choice, Quot.sound]
 ```
 
 No `sorryAx`, no custom axioms, and no `Lean.ofReduceBool` appear. Witness
-fidelity between the Lean constants `cells8..13`, `bins8..13` and all six
-decompressed witness files was independently checked point-for-point.
+fidelity between the Lean constants `cells8..16`, `bins8..16` and all nine
+witness files was independently checked point-for-point.
 
 ## 5. Reproducibility checks
 
@@ -149,7 +168,7 @@ decompressed witness files was independently checked point-for-point.
 
 ## 6. Scope of verification
 
-These checks establish that all six explicit sets ($n=8..13$) are
+These checks establish that all nine explicit sets ($n=8..16$) are
 geometric-line-free, have the stated cardinalities, and (for $n=8..11$) are
 saturated. They do **not** establish that the sets are maximum, nor do they
 provide upper bounds on $c'_{n,3}$.

@@ -103,6 +103,45 @@
    "uncompressed_sha256": "2815c7f7eadfb0996324efdae98451f9b43b5cc4caae558c40e88a668496f563",
    "cells_b_ge_1_full": 23,
    "binary_masks": 156
+  },
+  "14": {
+   "n": 14,
+   "cardinality": 1794388,
+   "lines_total": 3049366328,
+   "cube_size": 4782969,
+   "cells_file": "moser_cube_n14_cells.txt",
+   "cells_sha256": "f45955c3c088c4ad46401f83874b16e99036ae51eebaaf1b3d61d8a5f5ecc0e3",
+   "masks_file": "moser_cube_n14_masks.txt",
+   "masks_sha256": "6056fee81fd9542aba22a2fbd046f242019ea4e998a46a24fe5179ae9604a03b",
+   "cells_b_ge_1_full": 25,
+   "b_ge_1_points": 1794184,
+   "binary_masks": 204
+  },
+  "15": {
+   "n": 15,
+   "cardinality": 5322050,
+   "lines_total": 15251614609,
+   "cube_size": 14348907,
+   "cells_file": "moser_cube_n15_cells.txt",
+   "cells_sha256": "dc29dda78b9f3c1905f803cb21bda8b278cb8ce04ddd2791416db515dec3194c",
+   "masks_file": "moser_cube_n15_masks.txt",
+   "masks_sha256": "9ed5252f018061a5b13107b6b3ffe0e5a708a33c1fbc280fecc65619f9765b0a",
+   "cells_b_ge_1_full": 27,
+   "b_ge_1_points": 5321766,
+   "binary_masks": 284
+  },
+  "16": {
+   "n": 16,
+   "cardinality": 15455606,
+   "lines_total": 76272421952,
+   "cube_size": 43046721,
+   "cells_file": "moser_cube_n16_cells.txt",
+   "cells_sha256": "fa95b7f793df18e53a237c59708f9d976d60f877b537b5e878e0aa3963b1e96b",
+   "masks_file": "moser_cube_n16_masks.txt",
+   "masks_sha256": "7ffc859762f22ee55d82501e802a30b15a8a83ca199ace01a5e6dbc914ad1df2",
+   "cells_b_ge_1_full": 29,
+   "b_ge_1_points": 15455224,
+   "binary_masks": 382
   }
  }
 }
