@@ -1,0 +1,132 @@
+==================================================================
+MOSER CUBE RECORDS -- CLEAN REPLAY
+==================================================================
+[1/4] Python exact all-lines verifier (n=8,9,10,11)
+==============================================================================
+VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 8
+Witness: witnesses/moser_cube_n8_best.txt.xz
+Decompressed SHA-256: cbad166ca92840d22e73c3031a07647d9e39f82eb40f81390391256cc5d43832
+Points parsed: 2,908 distinct, strictly increasing, range [4, 6556] subset [0, 6561)
+All-lines scan: 192,032 geometric lines in 0.04s (= (5^8 - 3^8)/2)
+Histogram: 0-pt=63,606 1-pt=73,744 2-pt=54,682 3-pt=0
+Collinear 3-point violations: 0
+Saturation check: 3,653 points outside S, addable = 0
+Negative control: insert 0 completing (0, 4, 8) -> caught 12 violating line(s), first=(0, 4, 8)
+==============================================================================
+VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 9
+Witness: witnesses/moser_cube_n9_best.txt.xz
+Decompressed SHA-256: d9f9428948eff498c536cede99938a859cce9f1acefa3259835e9b4ddca1e27c
+Points parsed: 8,631 distinct, strictly increasing, range [1, 19681] subset [0, 19683)
+All-lines scan: 966,721 geometric lines in 0.17s (= (5^9 - 3^9)/2)
+Histogram: 0-pt=341,446 1-pt=370,989 2-pt=254,286 3-pt=0
+Collinear 3-point violations: 0
+Saturation check: 11,052 points outside S, addable = 0
+Negative control: insert 4 completing (3, 4, 5) -> caught 23 violating line(s), first=(3, 4, 5)
+==============================================================================
+VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 10
+Witness: witnesses/moser_cube_n10_best.txt.xz
+Decompressed SHA-256: 51dd580a992b633b5588715ba68baa99babe5f2f48b3f1a1bcef1ef53637425e
+Points parsed: 24,820 distinct, strictly increasing, range [4, 59048] subset [0, 59049)
+All-lines scan: 4,853,288 geometric lines in 1.03s (= (5^10 - 3^10)/2)
+Histogram: 0-pt=1,776,229 1-pt=1,878,678 2-pt=1,198,381 3-pt=0
+Collinear 3-point violations: 0
+Saturation check: 34,229 points outside S, addable = 0
+Negative control: insert 14 completing (12, 13, 14) -> caught 22 violating line(s), first=(12, 13, 14)
+==============================================================================
+VERIFIER A (Pure Python Exact All-Lines Scan) -- n = 11
+Witness: witnesses/moser_cube_n11_best.txt.xz
+Decompressed SHA-256: 35c61b788b670d038f9fb50b479d76bb102807eac62207f6fd768f7c3f98da29
+Points parsed: 71,810 distinct, strictly increasing, range [0, 177146] subset [0, 177147)
+All-lines scan: 24,325,489 geometric lines in 4.26s (= (5^11 - 3^11)/2)
+Histogram: 0-pt=10,613,229 1-pt=9,255,576 2-pt=4,456,684 3-pt=0
+Collinear 3-point violations: 0
+Saturation check: 105,337 points outside S, addable = 0
+Negative control: insert 12 completing (12, 13, 14) -> caught 9 violating line(s), first=(12, 13, 14)
+==============================================================================
+VERIFIER A PASS: all four witnesses verified; 30,337,530 total lines checked, 0 violations, 0 addable points.
+--- CELLS_BINS reconstruction cross-check ---
+  CELLS_BINS.json exact point-for-point reconstruction: TRUE (13 full b>=1 cells, 24 binary masks)
+  CELLS_BINS.json exact point-for-point reconstruction: TRUE (15 full b>=1 cells, 27 binary masks)
+  CELLS_BINS.json exact point-for-point reconstruction: TRUE (17 full b>=1 cells, 45 binary masks)
+  CELLS_BINS.json exact point-for-point reconstruction: TRUE (17 full b>=1 cells, 68 binary masks)
+VERIFIER A + RECONSTRUCTION PASS
+
+[2/4] Decompressing witnesses into temporary directory
+decompressed n=8 sha256=cbad166ca92840d22e73c3031a07647d9e39f82eb40f81390391256cc5d43832
+decompressed n=9 sha256=d9f9428948eff498c536cede99938a859cce9f1acefa3259835e9b4ddca1e27c
+decompressed n=10 sha256=51dd580a992b633b5588715ba68baa99babe5f2f48b3f1a1bcef1ef53637425e
+decompressed n=11 sha256=35c61b788b670d038f9fb50b479d76bb102807eac62207f6fd768f7c3f98da29
+
+[3/4] Compiling and running C++20 verifier (pairwise + all-lines + maximality)
+==============================================================================
+VERIFIER B (C++20 exact pairwise + all-lines) -- n = 8
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w8.txt
+Points verified: 2908 (strict, distinct, in [0, 3^8))
+Pairs checked: 4226778 in 0.00138471s
+  midpoint checks: 29718
+  extension checks: 24964
+  midpoint violations: 0
+  extension violations: 0
+All-lines cross-check: 192032 / 192032 lines, full violations: 0, addable points: 0
+Saturation: MAXIMAL (0 addable points outside S)
+Negative control 1 (insert midpoint 121 of (93, 149)): mid_viol=40, ext_viol=80, full_lines=40
+Negative control 2 (insert endpoint 95 completing (93, 94)): mid_viol=8, ext_viol=16, full_lines=8
+VERIFIER B PASS n=8 (2908 points, 0 violations, maximal, NC1+NC2 caught)
+==============================================================================
+VERIFIER B (C++20 exact pairwise + all-lines) -- n = 9
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w9.txt
+Points verified: 8631 (strict, distinct, in [0, 3^9))
+Pairs checked: 37242765 in 0.0113372s
+  midpoint checks: 167229
+  extension checks: 87057
+  midpoint violations: 0
+  extension violations: 0
+All-lines cross-check: 966721 / 966721 lines, full violations: 0, addable points: 0
+Saturation: MAXIMAL (0 addable points outside S)
+Negative control 1 (insert midpoint 4 of (1, 7)): mid_viol=23, ext_viol=46, full_lines=23
+Negative control 2 (insert endpoint 79 completing (1, 40)): mid_viol=34, ext_viol=68, full_lines=34
+VERIFIER B PASS n=9 (8631 points, 0 violations, maximal, NC1+NC2 caught)
+==============================================================================
+VERIFIER B (C++20 exact pairwise + all-lines) -- n = 10
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w10.txt
+Points verified: 24820 (strict, distinct, in [0, 3^10))
+Pairs checked: 308003790 in 0.0881856s
+  midpoint checks: 926730
+  extension checks: 271651
+  midpoint violations: 0
+  extension violations: 0
+All-lines cross-check: 4853288 / 4853288 lines, full violations: 0, addable points: 0
+Saturation: MAXIMAL (0 addable points outside S)
+Negative control 1 (insert midpoint 103 of (101, 105)): mid_viol=10, ext_viol=20, full_lines=10
+Negative control 2 (insert endpoint 135 completing (101, 118)): mid_viol=28, ext_viol=56, full_lines=28
+VERIFIER B PASS n=10 (24820 points, 0 violations, maximal, NC1+NC2 caught)
+==============================================================================
+VERIFIER B (C++20 exact pairwise + all-lines) -- n = 11
+Witness: /var/folders/gx/lj28n51508sdw1y24vt2lttc0000gn/T/tmp.WO6EvFne9P/w11.txt
+Points verified: 71810 (strict, distinct, in [0, 3^11))
+Pairs checked: 2578302145 in 1.05192s
+  midpoint checks: 3064678
+  extension checks: 1392006
+  midpoint violations: 0
+  extension violations: 0
+All-lines cross-check: 24325489 / 24325489 lines, full violations: 0, addable points: 0
+Saturation: MAXIMAL (0 addable points outside S)
+Negative control 1 (insert midpoint 1092 of (0, 2184)): mid_viol=66, ext_viol=132, full_lines=66
+Negative control 2 (insert endpoint 26 completing (0, 13)): mid_viol=9, ext_viol=18, full_lines=9
+VERIFIER B PASS n=11 (71810 points, 0 violations, maximal, NC1+NC2 caught)
+
+[4/4] Lean 4.37.0 kernel certificate (optional if toolchain absent)
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'MoserCubeAudit.moser_n8_no_collinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n8_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n9_no_collinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n9_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n10_no_collinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n10_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n11_no_collinear_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoserCubeAudit.moser_n11_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN 4.37.0 KERNEL PASS: 8/8 theorems depend only on [propext, Classical.choice, Quot.sound]
+
+==================================================================
+REPLAY PASS: all verifiers and optional Lean kernel check passed.
+==================================================================

@@ -1,0 +1,74 @@
+{
+ "problem": "Moser's 1966 geometric cube problem (OEIS A003142, c'_{n,3})",
+ "encoding": "integer m in [0,3^n) maps to (m mod 3, floor(m/3) mod 3, ...) in {0,1,2}^n",
+ "witnesses": {
+  "8": {
+   "n": 8,
+   "cardinality": 2908,
+   "lines_total": 192032,
+   "range": [
+    4,
+    6556
+   ],
+   "cube_size": 6561,
+   "compressed_file": "moser_cube_n8_best.txt.xz",
+   "compressed_bytes": 2096,
+   "compressed_sha256": "38b0b344aec9f576ef209c9b75ec2f2d7328dcbaa39778017460defe480a9b4d",
+   "uncompressed_bytes": 14081,
+   "uncompressed_sha256": "cbad166ca92840d22e73c3031a07647d9e39f82eb40f81390391256cc5d43832",
+   "cells_b_ge_1_full": 13,
+   "binary_masks": 24
+  },
+  "9": {
+   "n": 9,
+   "cardinality": 8631,
+   "lines_total": 966721,
+   "range": [
+    1,
+    19681
+   ],
+   "cube_size": 19683,
+   "compressed_file": "moser_cube_n9_best.txt.xz",
+   "compressed_bytes": 5364,
+   "compressed_sha256": "e65d0c50b2315e0c28911b23e9ebe6853d49ef679375dc875f788731a9b22637",
+   "uncompressed_bytes": 46960,
+   "uncompressed_sha256": "d9f9428948eff498c536cede99938a859cce9f1acefa3259835e9b4ddca1e27c",
+   "cells_b_ge_1_full": 15,
+   "binary_masks": 27
+  },
+  "10": {
+   "n": 10,
+   "cardinality": 24820,
+   "lines_total": 4853288,
+   "range": [
+    4,
+    59048
+   ],
+   "cube_size": 59049,
+   "compressed_file": "moser_cube_n10_best.txt.xz",
+   "compressed_bytes": 13832,
+   "compressed_sha256": "67a53cc81ecf6a89a94aecfffdc83ce2fae757a3c80f80e5b69ef420a69e04d8",
+   "uncompressed_bytes": 144152,
+   "uncompressed_sha256": "51dd580a992b633b5588715ba68baa99babe5f2f48b3f1a1bcef1ef53637425e",
+   "cells_b_ge_1_full": 17,
+   "binary_masks": 45
+  },
+  "11": {
+   "n": 11,
+   "cardinality": 71810,
+   "lines_total": 24325489,
+   "range": [
+    0,
+    177146
+   ],
+   "cube_size": 177147,
+   "compressed_file": "moser_cube_n11_best.txt.xz",
+   "compressed_bytes": 46976,
+   "compressed_sha256": "9c75dc2c34967a0eb158d4ec8d3a3e6a204f3e3eae0f0b66c394a6dd51fd1dfa",
+   "uncompressed_bytes": 458031,
+   "uncompressed_sha256": "35c61b788b670d038f9fb50b479d76bb102807eac62207f6fd768f7c3f98da29",
+   "cells_b_ge_1_full": 17,
+   "binary_masks": 68
+  }
+ }
+}

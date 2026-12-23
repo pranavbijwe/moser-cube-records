@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Standalone portable replay for the Moser-cube-record release.
+# Runs from any working directory, uses a private temporary directory for
+# decompressed witnesses and the compiled C++ checker (no binaries are ever
+# written inside the repository), and exits 0 iff every check passes.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$HERE/.." && pwd)"
+cd "$REPO"
+
+export PYTHONDONTWRITEBYTECODE=1
+TMP="$(mktemp -d)"
+cleanup() { rm -rf "$TMP"; }
+trap cleanup EXIT
+
+echo "=================================================================="
+echo "MOSER CUBE RECORDS -- CLEAN REPLAY"
+echo "=================================================================="
+echo "[1/4] Python exact all-lines verifier (n=8,9,10,11)"
+python3 "$HERE/verify_lines.py"
+
+echo
+echo "[2/4] Decompressing witnesses into temporary directory"
+for n in 8 9 10 11; do
+    xz -dc "$REPO/witnesses/moser_cube_n${n}_best.txt.xz" > "$TMP/w${n}.txt"
+    if command -v sha256sum >/dev/null 2>&1; then
+        h="$(sha256sum "$TMP/w${n}.txt" | awk '{print $1}')"
+    else
+        h="$(shasum -a 256 "$TMP/w${n}.txt" | awk '{print $1}')"
+    fi
+    echo "decompressed n=${n} sha256=${h}"
+done
+
+echo
+echo "[3/4] Compiling and running C++20 verifier (pairwise + all-lines + maximality)"
+CXX_BIN="${CXX:-}"
+if [ -z "$CXX_BIN" ]; then
+    for cand in c++ g++ clang++; do
+        if command -v "$cand" >/dev/null 2>&1; then CXX_BIN="$cand"; break; fi
+    done
+fi
+if [ -z "$CXX_BIN" ]; then
+    echo "ERROR: no C++ compiler found" >&2
+    exit 1
+fi
+"$CXX_BIN" -std=c++20 -O3 -pthread -Wall -Wextra -Werror \
+    "$HERE/verify_fast.cpp" -o "$TMP/verify_fast"
+for spec in "8 2908" "9 8631" "10 24820" "11 71810"; do
+    # shellcheck disable=SC2086
+    set -- $spec
+    "$TMP/verify_fast" "$1" "$2" "$TMP/w$1.txt"
+done
+
+echo
+echo "[4/4] Lean 4.37.0 kernel certificate (optional if toolchain absent)"
+LEAN_BIN="${LEAN_BIN:-$HOME/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean}"
+if [ -x "$LEAN_BIN" ]; then
+    LEAN_VER="$("$LEAN_BIN" --version)"
+    echo "$LEAN_VER"
+    if ! printf '%s\n' "$LEAN_VER" | grep -q "version 4.37.0"; then
+        echo "ERROR: Lean toolchain is not 4.37.0" >&2
+        exit 1
+    fi
+    "$LEAN_BIN" "$REPO/lean/MoserCubeFormalCert.lean" > "$TMP/lean_out.log" 2>&1
+    cat "$TMP/lean_out.log"
+    if grep -q "sorry" "$TMP/lean_out.log"; then
+        echo "ERROR: sorry found in Lean output" >&2
+        exit 1
+    fi
+    n_ax="$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$TMP/lean_out.log" || true)"
+    if [ "$n_ax" -ne 8 ]; then
+        echo "ERROR: expected 8 standard-axiom theorem lines, got $n_ax" >&2
+        exit 1
+    fi
+    echo "LEAN 4.37.0 KERNEL PASS: 8/8 theorems depend only on [propext, Classical.choice, Quot.sound]"
+else
+    echo "Lean 4.37.0 not found at \$HOME/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean; skipping kernel replay."
+fi
+
+echo
+echo "=================================================================="
+echo "REPLAY PASS: all verifiers and optional Lean kernel check passed."
+echo "=================================================================="
